@@ -24,7 +24,7 @@
      if(!t || !t.nome || !Array.isArray(t.titolari) || t.titolari.length!==11 || !Array.isArray(t.panchina) || t.panchina.length>14)throw Error('Formazione incompleta alla G'+day.giornata);
      const seen=new Set();
      for(const g of t.titolari.concat(t.panchina)){
-      if(!g || typeof g.nome!=='string' || g.nome.trim().length<2 || [g.scr,g.cscr].some(v=>v!=null&&!(typeof v==='number'&&isFinite(v)&&v>=0&&v<20)))throw Error('Voti o giocatori non validi: '+t.nome+' G'+day.giornata);
+      if(!g || typeof g.nome!=='string' || g.nome.trim().length<2 || [g.scr,g.cscr].some(v=>v!=null&&!(typeof v==='number'&&isFinite(v)&&v>=-20&&v<=40)))throw Error('Voti o giocatori non validi: '+t.nome+' G'+day.giornata);
       const k=norm(g.nome);if(seen.has(k))throw Error('Giocatore duplicato in '+t.nome+': '+g.nome);seen.add(k);
      }
      for(const f of ['totale','fantavoto_effettivo','pagella_effettiva','modificatore_difesa'])if(typeof t[f]!=='number'||!isFinite(t[f]))throw Error('Campo '+f+' mancante: '+t.nome+' G'+day.giornata+' (rigenera il JSON con importa_formazioni.py)');
